@@ -107,8 +107,10 @@ chmod +x qt-online-installer-linux-x64-4.10.0.run
 ./qt-online-installer-linux-x64-4.10.0.run
 ```
 Select Custom Installation<br>
+<img width="1100" height="715" alt="Qt Install Custom Installation" src="https://github.com/user-attachments/assets/e3022149-bb2e-421e-80b7-8ea1e68558f8" />
 
 Select Built Tools then CMake and Qt Creator<br>
+<img width="1100" height="715" alt="Qt Install select Cmake and qtcreator" src="https://github.com/user-attachments/assets/c095cec7-e6c7-4720-9dbc-58aa9b177a37" />
 
 
 Edit your .bashrc<br>
