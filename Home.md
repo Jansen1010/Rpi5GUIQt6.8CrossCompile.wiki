@@ -1,4 +1,4 @@
-# Raspberry Pi 5 with Raspios Bookworm Qt 6.8.3 GUI Cross Compile
+# Raspberry Pi 5 with Raspios Bookworm GUI Qt 6.8.3 Cross Compile
 
 ### Hardware:
 Host [PC/Laptop]: Ubuntu 22.04 x86_64 AMD/Intel machine (or virtual machine)<br>
