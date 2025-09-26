@@ -194,7 +194,9 @@ Partially build Glibc.
 ```
 cd ~/gcc_all
 mkdir build-glibc && cd build-glibc
-../glibc-2.36/configure --prefix=/home/jansen/embedded/tools/cross-pi5-gcc/aarch64-linux-gnu --build=$MACHTYPE --host=aarch64-linux-gnu --target=aarch64-linux-gnu --with-headers=/home/jansen/embedded/tools/cross-pi5-gcc/aarch64-linux-gnu/include --disable-multilib libc_cv_forced_unwind=yes
+../glibc-2.36/configure --prefix=/home/jansen/embedded/tools/cross-pi5-gcc/aarch64-linux-gnu --build=$MACHTYPE --host=aarch64-linux-gnu \
+   --target=aarch64-linux-gnu --with-headers=/home/jansen/embedded/tools/cross-pi5-gcc/aarch64-linux-gnu/include --disable-multilib \
+   libc_cv_forced_unwind=yes
 make install-bootstrap-headers=yes install-headers
 make -j$(nproc) csu/subdir_lib
 install csu/crt1.o csu/crti.o csu/crtn.o /home/jansen/embedded/tools/cross-pi5-gcc/aarch64-linux-gnu/lib
@@ -362,7 +364,10 @@ list(APPEND CMAKE_PREFIX_PATH "/usr/lib/${TARGET_ARCHITECTURE}/cmake")
 Compile source code for rpi.<br>
 ```
 cd $HOME/embedded/RPi5Qt6.8-64GUI/qt6/pi-build
-cmake ../src/qtbase-everywhere-src-6.8.3/ -GNinja -DCMAKE_BUILD_TYPE=Release -DINPUT_opengl=es2 -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF -DQT_HOST_PATH=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/host -DCMAKE_STAGING_PREFIX=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/pi -DCMAKE_INSTALL_PREFIX=/usr/local/qt6 -DCMAKE_TOOLCHAIN_FILE=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/toolchain.cmake -DQT_QMAKE_TARGET_MKSPEC=devices/linux-rasp-pi4-aarch64 -DQT_FEATURE_xcb=ON -DFEATURE_xcb_xlib=ON -DQT_FEATURE_xlib=ON
+cmake ../src/qtbase-everywhere-src-6.8.3/ -GNinja -DCMAKE_BUILD_TYPE=Release -DINPUT_opengl=es2 -DQT_BUILD_EXAMPLES=OFF -DQT_BUILD_TESTS=OFF \
+   -DQT_HOST_PATH=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/host -DCMAKE_STAGING_PREFIX=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/pi \
+   -DCMAKE_INSTALL_PREFIX=/usr/local/qt6 -DCMAKE_TOOLCHAIN_FILE=$HOME/embedded/RPi5Qt6.8-64GUI/qt6/toolchain.cmake \
+   -DQT_QMAKE_TARGET_MKSPEC=devices/linux-rasp-pi4-aarch64 -DQT_FEATURE_xcb=ON -DFEATURE_xcb_xlib=ON -DQT_FEATURE_xlib=ON
 cmake --build . --parallel $(nproc)
 cmake --install .
 ```
